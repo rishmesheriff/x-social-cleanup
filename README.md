@@ -6,9 +6,9 @@
 
 **Review your digital history. Remove the content you no longer want associated with you.**
 
-X Social Cleanup is an instruction-only Agent Skill for Codex that reviews the history of a signed-in X (formerly Twitter) account. It can find potentially offensive or socially harmful posts, comments, reposts, and media, help you decide what to remove, or clear entire content categories when you want a fresh start.
+X Social Cleanup is an instruction-only Agent Skill for Codex that reviews the history of a signed-in X (formerly Twitter) account. It can find potentially offensive or socially harmful posts, comments, replies, reposts, media and liked posts, help you decide what to remove, or clear entire content and interaction categories when you want a fresh start.
 
-The skill uses an LLM to interpret individual posts in their conversational context and the account controls available to the agent to carry out authorized deletions. It supports a read-only audit as well as selective and complete cleanup.
+The skill uses an LLM to interpret individual posts in their conversational context and the account controls available to the agent to carry out authorized deletions, unlikes and repost removals. It supports a read-only audit as well as selective and complete cleanup.
 
 [Install](#installation) · [Usage](#usage) · [Screen examples](#screen-examples) · [How it works](#how-it-works) · [Limitations](#limitations)
 
@@ -20,6 +20,7 @@ The skill uses an LLM to interpret individual posts in their conversational cont
 | **Replies / comments** | Your responses to other posts, including older conversations |
 | **Reposts** | Posts you reshared, using X's Undo repost action |
 | **Media** | Your posts and replies containing photos, video, GIFs, or other visible media |
+| **Likes** | Posts, replies and media you liked, using X's Unlike action |
 | **All of the above** | The entire accessible history across those categories |
 
 On each new run, select the categories, optionally narrow the date range, and choose how the skill should handle its findings.
@@ -27,9 +28,9 @@ On each new run, select the categories, optionally narrow the date range, and ch
 | Mode | Behavior |
 | --- | --- |
 | **Scan only** | Review content and report findings. No account changes. |
-| **Review before deletion** | Present potential matches, with their context and reasons, for approval. |
+| **Review before deletion** | Present potential matches, with their context, reasons and proposed actions, for approval. |
 | **Automatic targeted cleanup** | Remove clear matches within the authorized scope and flag uncertain cases for review. |
-| **Complete deletion** | Remove every accessible item in the selected categories, regardless of classification. |
+| **Complete cleanup** | Remove every accessible item or interaction in the selected categories, regardless of classification. |
 
 ## Installation
 
@@ -77,12 +78,26 @@ Use $x-social-cleanup to review my old replies before deleting offensive ones.
 ```
 
 ```text
-Use $x-social-cleanup to remove all my posts, replies, reposts, and media.
+Use $x-social-cleanup to scan my liked posts for potentially offensive content and show me the findings before unliking anything.
 ```
 
-The skill asks you to select which categories to scan and how findings should be handled before starting the operation. Select **Scan only** for an assessment, **Review before deletion** to approve candidates, **Automatic targeted cleanup** to authorize clear matches, or **Complete deletion** to clear the chosen history.
+```text
+Use $x-social-cleanup to unlike every accessible post I have liked and verify the result.
+```
 
-Deleting authored content on X is permanent. Media removal can delete the entire authored post or reply containing a photo, video, or GIF. Undoing a repost removes your share from your profile.
+```text
+Use $x-social-cleanup to remove all my posts, replies, reposts, media and likes.
+```
+
+The skill asks you to select which categories to scan and how findings should be handled before starting the operation. Select **Scan only** for an assessment, **Review before deletion** to approve candidates, **Automatic targeted cleanup** to authorize clear matches, or **Complete cleanup** to clear the chosen history. All of the above now includes Likes.
+
+Deleting authored content on X is permanent. Media removal can delete the entire authored post or reply containing a photo, video, or GIF. Undoing a repost removes your share from your profile. Unliking removes your own Like interaction with the original post.
+
+### Review or remove Likes
+
+In the current X desktop interface, open **History → Likes** from the main navigation. The private Likes history shows posts you've liked and loads older entries as you scroll. Some layouts offer Likes on your own profile. The skill records the original post's identity and date, inspects the text and accessible media, and explains potential matches. If the date of the like is unavailable, the report uses the original post date.
+
+Before an authorized unlike, the agent checks the exact liked status and active heart, which may appear as **Liked** with an **Unlike** tooltip. It clicks the active heart once, confirms the now-inactive **Like** control or the target's absence from refreshed Likes history, and reports the result. The workflow was checked against the current desktop interface in read-only mode. A like alone does not establish the user's intention or beliefs.
 
 ## Screen examples
 
@@ -102,17 +117,17 @@ The agent scans available history, summarizes matches, gives brief item-specific
 
 ### 3. Verify the results
 
-After authorized actions, the agent refreshes the relevant profile views and checks that each target has been deleted or its repost has been undone. The report records completed operations and items still pending a decision.
+After authorized actions, the agent refreshes the relevant profile or private history views and checks that each authored post was deleted, like was removed, or repost was undone. The report records completed operations and items still pending a decision.
 
-![Illustrative completion report showing two authored deletions, two undone reposts, and 20 retained items](assets/03-report.png)
+![Illustrative completion report showing two authored deletions, one undone repost, one unlike and 20 retained items](assets/03-report.png)
 
 ## How it works
 
 1. **Establish scope.** The user selects the categories, handling mode, and any additional date or content filters. The agent verifies that the profile is the signed-in user's own account.
-2. **Read the full accessible history.** The agent follows profile tabs and available filters, scrolls to older items, and identifies each unique status. It checks the author's own reply separately from the parent post and deduplicates media that appears in multiple categories.
-3. **Evaluate context.** The LLM considers the words, surrounding conversation, reposted material, and readable or visible media. It classifies the potential for offense or social harm and explains specific reasons for matches.
+2. **Read the full accessible history.** The agent follows profile tabs and private Likes history, scrolls to older items, and identifies each unique status and the associated user interactions. It checks the user's own reply separately from the parent post and deduplicates media that appears in multiple categories.
+3. **Evaluate context.** The LLM considers the words, surrounding conversation, liked and reposted material, and readable or visible media. It classifies the potential for offense or social harm and explains specific reasons for matches.
 4. **Apply the selected mode.** Scan-only results are presented without mutations. Review-first mode waits for selected item approval. Automatic targeted and complete-deletion modes perform only the actions the user explicitly authorized.
-5. **Verify and report.** Authored posts and replies are removed using the Delete action. Reposts are removed using Undo repost. The agent refreshes the relevant timelines, checks for remaining or newly loaded entries, and reports confirmed results and coverage limits.
+5. **Verify and report.** Authored posts and replies are removed using Delete, likes using Unlike, and reposts using Undo repost. The agent refreshes the relevant timelines, checks for remaining or newly loaded entries, and reports confirmed results and coverage limits for each action.
 
 ### How content is assessed
 
@@ -121,7 +136,9 @@ The skill considers whether a reasonable audience or the targeted individual mig
 | Classification | Example | Targeted cleanup action |
 | --- | --- | --- |
 | **Clear match** | A direct degrading insult aimed at another person | Eligible for removal in automatic mode or review approval |
+| **Clear match** | A liked post that urges others to harass someone | Eligible for authorized unlike |
 | **Needs review** | Ambiguous satire, a quote without context, or unavailable media | Preserve until the user approves removal |
+| **Needs review** | Liked provocative humor with unclear context | Preserve until the user approves an unlike |
 | **Keep** | A respectful policy disagreement or benign conversation | Preserve |
 
 Judgment is contextual. The skill distinguishes criticism from personal abuse, and reporting or condemning hateful language from endorsing it. A controversial topic alone does not qualify content for removal.
@@ -130,7 +147,7 @@ Judgment is contextual. The skill distinguishes criticism from personal abuse, a
 
 - This is an Agent Skill for X account history. Its effectiveness depends on the host's browser or connector, X's current interface, and the content the signed-in account can access.
 - Deletion may be permanent and platform rate limits, inaccessible media, unavailable posts, and incomplete histories can affect coverage. The agent reports any unresolved items rather than assuming a complete cleanup.
-- The skill covers the selected account's posts, replies, reposts, and media. Account deletion, likes, bookmarks, followers, direct messages, and content posted by other accounts are outside this workflow.
+- The skill covers the selected account's posts, replies, reposts, media and likes. Account deletion, bookmarks, followers, and direct messages are outside this workflow. Likes and reposts target the user's own interactions with other people's posts. Full coverage depends on the history the signed-in account can access.
 - Removing material from the account cannot erase screenshots, third-party copies, independently stored archives, or material already quoted elsewhere. LLM judgments about offensiveness can vary across audiences and cultures.
 
 ## Repository structure
@@ -158,3 +175,4 @@ The installable skill is located at [`skills/x-social-cleanup`](skills/x-social-
 Released under the [MIT License](LICENSE).
 
 This is an independent community project and is not affiliated with X Corp. or OpenAI.
+
