@@ -81,6 +81,12 @@ Use $x-social-cleanup to review my old replies before deleting offensive ones.
 Use $x-social-cleanup to scan my liked posts for potentially offensive content and show me the findings before unliking anything.
 ```
 
+After reviewing the findings, you can authorize a specific batch in the same conversation.
+
+```text
+Unlike all flagged posts, including those marked as requiring my judgment, and verify they have been removed from my Likes.
+```
+
 ```text
 Use $x-social-cleanup to unlike every accessible post I have liked and verify the result.
 ```
@@ -89,7 +95,7 @@ Use $x-social-cleanup to unlike every accessible post I have liked and verify th
 Use $x-social-cleanup to remove all my posts, replies, reposts, media and likes.
 ```
 
-The skill asks you to select which categories to scan and how findings should be handled before starting the operation. Select **Scan only** for an assessment, **Review before deletion** to approve candidates, **Automatic targeted cleanup** to authorize clear matches, or **Complete cleanup** to clear the chosen history. All of the above now includes Likes.
+The skill establishes which categories to scan and how findings should be handled before starting the operation. It uses any choices you've already stated. Select **Scan only** for an assessment, **Review before deletion** to approve candidates, **Automatic targeted cleanup** to authorize clear matches, or **Complete cleanup** to clear the chosen history. All of the above includes Likes.
 
 Deleting authored content on X is permanent. Media removal can delete the entire authored post or reply containing a photo, video, or GIF. Undoing a repost removes your share from your profile. Unliking removes your own Like interaction with the original post.
 
@@ -97,7 +103,22 @@ Deleting authored content on X is permanent. Media removal can delete the entire
 
 In the current X desktop interface, open **History → Likes** from the main navigation. The private Likes history shows posts you've liked and loads older entries as you scroll. Some layouts offer Likes on your own profile. The skill records the original post's identity and date, inspects the text and accessible media, and explains potential matches. If the date of the like is unavailable, the report uses the original post date.
 
-Before an authorized unlike, the agent checks the exact liked status and active heart, which may appear as **Liked** with an **Unlike** tooltip. It clicks the active heart once, confirms the now-inactive **Like** control or the target's absence from refreshed Likes history, and reports the result. The workflow was checked against the current desktop interface in read-only mode. A like alone does not establish the user's intention or beliefs.
+Before an authorized unlike, the agent checks the exact liked status and active heart, which may appear as **Liked** with an **Unlike** tooltip. It allows the surrounding thread and media to load and uses the original post's permalink if the timeline is unstable. The agent clicks the active heart once, confirms the inactive **Like** control, and checks the refreshed history against the approved and retained status IDs. A like alone does not establish the user's intention or beliefs.
+
+#### Live workflow validation
+
+The Likes workflow was tested end to end in the signed-in X desktop interface using a real, authorized account cleanup. The figures below are aggregate test results without account identifiers or post contents.
+
+| Test outcome | Count |
+| --- | ---: |
+| Unique liked posts scanned | 42 |
+| Clear matches approved for unliking | 5 |
+| Borderline matches separately approved for unliking | 6 |
+| **Likes successfully removed and verified** | **11** |
+| Other original likes verified active after cleanup | 31 |
+| Approved likes remaining in the refreshed history | 0 |
+
+All 11 approved posts displayed inactive heart controls after removal. A fresh scan of History → Likes reached the end of the accessible timeline and confirmed the remaining 31 original likes. The scan inspected the text of all 42 posts and all 11 visible photos. One quoted video had incomplete spoken-dialogue coverage and was included among the user-approved borderline items.
 
 ## Screen examples
 

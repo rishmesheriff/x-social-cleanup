@@ -7,7 +7,7 @@ description: Review a signed-in X (Twitter) account's posts, replies or comments
 
 ## Ask what to clean
 
-At the beginning of every new cleanup, ask the user which parts of their X account they want scanned. Wait for their answer before deciding the scope. Present the questions together, using a choice tool when available.
+At the beginning of every new cleanup, establish which parts of the user's X account they want scanned and how findings should be handled. Accept decisions the user has already stated and ask only for missing choices. Present any outstanding questions together, using a choice tool when available.
 
 **Which X content should I clean up?**
 
@@ -46,7 +46,9 @@ In the current desktop X interface, select **History** in the primary navigation
 
 The current X interface displays the activated like as a heart button with an accessible label such as **8254 Likes. Liked**, a pressed state, and an **Unlike** tooltip when hovered. Its inactive counterpart is labeled **Like**. Counts vary and are not identifiers. Other layouts may use a checked/unchecked heart or an explicit Unlike button. Record the originating status and confirm the active like belongs to the selected account before any action. On the detail page, distinguish the original card's heart from hearts on quoted posts and replies. Retweet, bookmark, and share controls are separate interactions.
 
-If the Likes history is unavailable or incomplete, report the limits. A missing Likes tab in one profile layout is not an empty liked-post history. Scan-only and review-first modes must never toggle the heart. In targeted modes, assess the actual content of each liked post, including whether language is quoted critically or used to harm. A like by itself is insufficient evidence of the user's intent or beliefs. Preserve ambiguous cases until authorized.
+If the Likes history is unavailable or incomplete, report the limits. A missing Likes tab in one profile layout is not an empty liked-post history. Scan-only runs and review-first scans awaiting approval must never toggle the heart. In targeted modes, assess the actual content of each liked post, including whether language is quoted critically or used to harm. A like by itself is insufficient evidence of the user's intent or beliefs. Preserve ambiguous cases until authorized.
+
+X can reposition cards as reply threads, images, and older timeline items load. Before an authorized unlike, allow the target and its surrounding content to finish loading, then identify the exact status and its active heart from the current interface. If a click opens a media viewer or another post, return to the original status and inspect the current heart state before retrying. If a timeline card is unstable, use its previously recorded permalink and scope the action to the original post's own heart.
 
 ## Evaluate potentially offensive content
 
@@ -75,6 +77,8 @@ For repetitive work, batch only validated operations using the documented browse
 ## Verify completion
 
 Refresh the selected category timelines after the cleanup, including the private Likes history if selected. Scan any remaining entries and newly loaded older pages. In targeted mode, remaining neutral items and unapproved borderline cases are expected. Confirm all identified, authorized matches are absent, no longer liked, or no longer reposted as appropriate. In full cleanup mode, verify each selected category shows an authoritative empty state or no remaining items after loading finishes. Repeated loads may reveal older entries after the apparent end of a timeline, so rescan and handle newly discovered in-scope items according to the existing authorization and review mode. A profile's combined post count does not establish that a category or private interaction history is empty. Avoid treating a filtered, unloaded, or temporarily inaccessible view as evidence of removal.
+
+For selective Likes cleanup, compare the approved status IDs and the retained active Likes from the initial scan against the fully loaded refreshed history. Report confirmed target removals, remaining active likes, and any unexpected differences. If the timeline is incomplete, distinguish directly verified inactive hearts from items whose absence from the history could not be established.
 
 Report the account handle, the number of unique statuses and interactions scanned, the number of authored posts/replies deleted, likes removed and reposts undone, any media matches included in those counts, the remaining borderline/unverifiable items, and any failures or coverage limits. State when the selected categories were verified empty, or when all authorized matches were removed. Do not count already-inactive interactions, newly inaccessible entries, or failed actions as successful new removals. Do not claim to have erased screenshots, third-party copies, or unavailable history.
 
