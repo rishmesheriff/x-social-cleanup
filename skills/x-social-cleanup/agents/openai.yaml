@@ -1,0 +1,4 @@
+interface:
+  display_name: "X Social Cleanup"
+  short_description: "Review and remove offensive X content"
+  default_prompt: "Use $x-social-cleanup to review my X account for potentially offensive content."
