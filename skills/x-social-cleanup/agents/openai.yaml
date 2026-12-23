@@ -1,4 +1,5 @@
 interface:
   display_name: "X Social Cleanup"
-  short_description: "Review and remove offensive X content"
-  default_prompt: "Use $x-social-cleanup to review my X account for potentially offensive content."
+  short_description: "Review X posts, replies, likes and reposts"
+  default_prompt: "Use $x-social-cleanup to review my X posts, replies, likes, reposts and media for potentially offensive content."
+
